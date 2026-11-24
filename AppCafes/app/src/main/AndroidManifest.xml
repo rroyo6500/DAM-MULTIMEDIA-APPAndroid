@@ -25,6 +25,14 @@
             android:name="com.rroyo.app.appcafes.AppCafesMainActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name="com.rroyo.app.calculator.Calculadora"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name="com.rroyo.app.calculator.CalculadoraActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
