@@ -26,11 +26,11 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name="com.rroyo.app.calculator.Calculadora"
+            android:name="com.rroyo.app.calculator.CalculadoraActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name="com.rroyo.app.calculator.CalculadoraActivity"
+            android:name="com.rroyo.app.games.tictactoe.TicTacToeActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>
