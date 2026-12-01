@@ -1,13 +1,21 @@
 package com.rroyo.app.calculator
 
 import android.os.Bundle
+import android.view.View
+import android.widget.Button
+import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.rroyo.app.calculator.core.Calculator
 import com.rroyo.appcafes.R
 
 class CalculadoraActivity : AppCompatActivity() {
+
+    val c : Calculator = Calculator()
+    lateinit var txtResult : TextView
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -17,5 +25,48 @@ class CalculadoraActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+        txtResult = findViewById<TextView>(R.id.txtResult)
+
+        init()
+
     }
+
+    private fun init() {
+        val onClickListener : View.OnClickListener = View.OnClickListener { v ->
+            val btn : Button = findViewById<Button>(v?.id!!)
+            val char : String = btn.text.toString()
+            val txt : String = txtResult.text.toString()
+
+            try {
+                val num : Int = char.toInt()
+                c.addNumber(num)
+                txtResult.text = String.format("$txt$num")
+            } catch (ignored: NumberFormatException) {
+                if (char.contains("+-*/")) {
+                    c.addOperand(char)
+                    txtResult.text = String.format("$txt $char ")
+                }
+            }
+
+        }
+
+        findViewById<Button>(R.id.bNum0).setOnClickListener(onClickListener)
+        findViewById<Button>(R.id.bNum1).setOnClickListener(onClickListener)
+        findViewById<Button>(R.id.bNum2).setOnClickListener(onClickListener)
+        findViewById<Button>(R.id.bNum3).setOnClickListener(onClickListener)
+        findViewById<Button>(R.id.bNum4).setOnClickListener(onClickListener)
+        findViewById<Button>(R.id.bNum5).setOnClickListener(onClickListener)
+        findViewById<Button>(R.id.bNum6).setOnClickListener(onClickListener)
+        findViewById<Button>(R.id.bNum7).setOnClickListener(onClickListener)
+        findViewById<Button>(R.id.bNum8).setOnClickListener(onClickListener)
+        findViewById<Button>(R.id.bNum9).setOnClickListener(onClickListener)
+        findViewById<Button>(R.id.bPlus).setOnClickListener(onClickListener)
+        findViewById<Button>(R.id.bSub).setOnClickListener(onClickListener)
+        findViewById<Button>(R.id.bMult).setOnClickListener(onClickListener)
+        findViewById<Button>(R.id.bDiv).setOnClickListener(onClickListener)
+
+    }
+
+
+
 }

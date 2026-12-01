@@ -7,6 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.rroyo.app.calculator.CalculadoraActivity
 import com.rroyo.app.games.tictactoe.TicTacToeActivity
 import com.rroyo.appcafes.R
 
@@ -23,6 +24,10 @@ class MainActivity : AppCompatActivity() {
 
         findViewById<Button>(R.id.b_TresEnRaya).setOnClickListener {
             val intent = Intent(this, TicTacToeActivity::class.java)
+            startActivity(intent);
+        }
+        findViewById<Button>(R.id.b_calculadora).setOnClickListener {
+            val intent = Intent(this, CalculadoraActivity::class.java)
             startActivity(intent);
         }
 
