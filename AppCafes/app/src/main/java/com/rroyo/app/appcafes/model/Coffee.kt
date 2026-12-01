@@ -2,13 +2,10 @@ package com.rroyo.app.appcafes.model
 
 import com.rroyo.app.appcafes.enums.Region
 
-class Coffee (
-
-    val name: String,
-    val region: Region,
-    val score: Int = 0,
+data class Coffee(
+    var name: String,
+    var region: Region,
+    var score: Int = 0,
     var aromaticNotes: String = "",
-    val productor: String
-
-) {
-}
+    var productor: String
+)

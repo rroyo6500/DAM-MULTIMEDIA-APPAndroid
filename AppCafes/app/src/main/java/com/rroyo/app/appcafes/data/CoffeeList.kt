@@ -21,7 +21,7 @@ class CoffeeList : CoffeeInterface {
     override fun getCoffee(id: Int): Coffee = list[id]
 
     override fun getCoffee(name: String): Coffee? =
-        list.firstOrNull() { it.name == name }
+        list.firstOrNull { it.name == name }
 
     override fun length(): Int = list.size
 }
