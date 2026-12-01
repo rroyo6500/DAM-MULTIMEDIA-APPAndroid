@@ -1,6 +1,7 @@
 package com.rroyo.app.calculator
 
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.Button
 import android.widget.TextView
@@ -15,6 +16,9 @@ class CalculadoraActivity : AppCompatActivity() {
 
     val c : Calculator = Calculator()
     lateinit var txtResult : TextView
+
+    var actualNumber: String = ""
+    var lastText: String = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -38,16 +42,43 @@ class CalculadoraActivity : AppCompatActivity() {
             val txt : String = txtResult.text.toString()
 
             try {
+
                 val num : Int = char.toInt()
-                c.addNumber(num)
-                txtResult.text = String.format("$txt$num")
+                actualNumber += num.toString()
+                txtResult.text = String.format("$lastText $actualNumber")
+
             } catch (ignored: NumberFormatException) {
-                if (char.contains("+-*/")) {
+                Log.d("asd", char.contains(Regex(".*[+\\-*/^].*")).toString())
+                if (char.contains(Regex(".*[+\\-*/^].*"))) {
+                    c.addNumber(actualNumber.toDouble())
                     c.addOperand(char)
-                    txtResult.text = String.format("$txt $char ")
+                    lastText = "$lastText $actualNumber $char"
+                    actualNumber = ""
+                    txtResult.text = lastText
                 }
             }
 
+        }
+
+        findViewById<Button>(R.id.bDot).setOnClickListener {
+            if (!actualNumber.contains(".")) {
+                actualNumber += '.'
+                txtResult.text = String.format("$lastText $actualNumber")
+            }
+        }
+
+        findViewById<Button>(R.id.bEqual).setOnClickListener {
+            val result : Double = c.calculate()
+            c.addNumber(result)
+            txtResult.text = result.toString()
+            actualNumber = result.toString()
+        }
+
+        findViewById<Button>(R.id.bClear).setOnClickListener {
+            actualNumber = ""
+            lastText = ""
+            txtResult.text = ""
+            c.clear()
         }
 
         findViewById<Button>(R.id.bNum0).setOnClickListener(onClickListener)
